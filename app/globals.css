@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 0, 0, 0;
+    --background-end-rgb: 0, 0, 0;
+  }
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1f2937;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4b5563;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
+
+/* Video timeline styles */
+.timeline {
+  position: relative;
+  height: 100px;
+  background: #1f2937;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.timeline-track {
+  position: relative;
+  height: 40px;
+  margin: 5px 0;
+  background: #374151;
+  border-radius: 4px;
+}
+
+.timeline-segment {
+  position: absolute;
+  height: 100%;
+  border-radius: 4px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.timeline-segment:hover {
+  border-color: #60a5fa;
+  transform: scaleY(1.1);
+}
+
+.timeline-segment.selected {
+  border-color: #3b82f6;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+}
+
+/* Waveform styles */
+.waveform {
+  width: 100%;
+  height: 60px;
+  background: #111827;
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+}
+
+.waveform-bar {
+  display: inline-block;
+  width: 2px;
+  background: linear-gradient(to top, #10b981, #34d399);
+  margin: 0 1px;
+  vertical-align: bottom;
+}
+
+/* Processing animation */
+@keyframes processing {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.processing {
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6, #3b82f6);
+  background-size: 200% 200%;
+  animation: processing 2s ease infinite;
+}
+
+/* Subtitle editor */
+.subtitle-item {
+  padding: 12px;
+  background: #1f2937;
+  border-radius: 8px;
+  border: 2px solid #374151;
+  transition: all 0.2s;
+}
+
+.subtitle-item:hover {
+  border-color: #4b5563;
+}
+
+.subtitle-item.active {
+  border-color: #3b82f6;
+  background: #1e3a5f;
+}
